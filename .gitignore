@@ -6,3 +6,7 @@ app/token.txt
 __pycache__/
 *.pyc
 Remote Trackpad.exe
+
+# Build output
+build/
+dist/

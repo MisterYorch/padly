@@ -26,7 +26,9 @@ from websockets.exceptions import ConnectionClosed
 from websockets.datastructures import Headers
 from websockets.http11 import Response
 
-HERE = Path(__file__).resolve().parent
+FROZEN = getattr(sys, "frozen", False)           # running as the single-file RemoteTrackpad.exe
+HERE = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))   # bundled pages and icons
+DATA_DIR = Path(os.environ.get("LOCALAPPDATA", str(HERE))) / "RemoteTrackpad"   # token, log, window profile
 
 # --------------------------------------------------------------------------- #
 #  Win32 SendInput
@@ -348,11 +350,12 @@ async def handle(line: str):
 # --------------------------------------------------------------------------- #
 #  Network
 # --------------------------------------------------------------------------- #
-TOKEN_FILE = HERE / "token.txt"
+TOKEN_FILE = (DATA_DIR if FROZEN else HERE) / "token.txt"   # the .exe's own folder is temporary
 
 
 def new_token():
     t = secrets.token_urlsafe(16)
+    TOKEN_FILE.parent.mkdir(parents=True, exist_ok=True)
     TOKEN_FILE.write_text(t)
     return t
 
@@ -387,6 +390,9 @@ STATIC = {
     "/manifest.json": ("manifest.json", "application/manifest+json"),
     "/icon.svg": ("icon.svg", "image/svg+xml"),
     "/icon-192.png": ("icon-192.png", "image/png"),
+    "/icon-512.png": ("icon-512.png", "image/png"),
+    "/apple-touch-icon.png": ("apple-touch-icon.png", "image/png"),
+    "/favicon.ico": ("icon.ico", "image/x-icon"),
 }
 LOCAL_ONLY = {"/app": ("desktop.html", "text/html; charset=utf-8")}
 
@@ -616,7 +622,7 @@ def find_chromium():
     return None
 
 
-APPDATA_DIR = Path(os.environ.get("LOCALAPPDATA", str(HERE))) / "RemoteTrackpad"
+APPDATA_DIR = DATA_DIR
 SESSION_FILE = APPDATA_DIR / "session.json"     # lets a second launch reopen the running window
 
 
@@ -705,7 +711,7 @@ async def main():
                     help="send raw relative mouse moves (for games; Windows pointer accel applies)")
     ap.add_argument("--new-token", action="store_true",
                     help="generate a new access token and exit (old links stop working)")
-    args = ap.parse_args()
+    args = ap.parse_args(sys.argv[1:] or (["--app"] if FROZEN else []))   # double-clicked .exe = window
 
     if args.new_token:
         new_token()
@@ -788,7 +794,7 @@ if __name__ == "__main__":
     except KeyboardInterrupt:
         pass
     except Exception as e:
-        if "--app" in sys.argv:              # no console to show it in: tell the user
+        if "--app" in sys.argv or (FROZEN and len(sys.argv) == 1):   # no console to show it in: tell the user
             import traceback
             traceback.print_exc()
             alert(f"Remote Trackpad se cerró por un error:\n{e}\n\nDetalles en {APPDATA_DIR / 'app.log'}")

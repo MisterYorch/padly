@@ -1,8 +1,80 @@
+<p align="center"><img src="docs/banner.png" alt="Remote Trackpad: usa tu teléfono como trackpad y teclado de tu PC" width="100%"></p>
+
 # Remote Trackpad
 
-Controla el mouse y el teclado de este PC (Windows) desde el navegador de un teléfono o tablet. No hay que instalar ninguna app.
+Usa tu teléfono como **trackpad y teclado** de tu PC con Windows, por Wi-Fi. En el teléfono no hay que instalar nada: funciona en el navegador.
 
-## Instalación (desde GitHub)
+## ⬇️ Descargar
+
+### [**Descargar RemoteTrackpad.exe**](https://github.com/MisterYorch/remote-trackpad/releases/latest/download/RemoteTrackpad.exe)
+
+Es **un solo archivo**: no hay que instalar nada ni descomprimir carpetas. Necesitas:
+
+- Windows 10 u 11.
+- El teléfono (Android o iPhone) conectado al **mismo Wi-Fi** que el PC.
+
+Todas las versiones están en [Releases](https://github.com/MisterYorch/remote-trackpad/releases).
+
+## Cómo se usa
+
+| 1. Abre el programa | 2. Escanea el QR |
+|---|---|
+| <img src="docs/desktop-start.png" width="300" alt="Ventana de Remote Trackpad al abrirla"> | <img src="docs/desktop-connected.png" width="300" alt="Ventana con el código QR y un teléfono conectado"> |
+
+1. **Abre `RemoteTrackpad.exe`** con doble clic. Se abre su ventana.
+   > La primera vez, Windows puede mostrar **"Windows protegió su PC"** porque el programa no tiene firma digital de pago. Pulsa **Más información → Ejecutar de todas formas**.
+2. Pulsa **Permitir desde el Wi-Fi**. Si Windows muestra un aviso del **Firewall**, pulsa **Permitir acceso**.
+3. **Escanea el código QR** con la cámara del teléfono y abre el enlace. Listo: tu teléfono ya es un trackpad.
+
+Para cerrar el trackpad, cierra la ventana. Si quieres tenerlo a mano, clic derecho sobre el `.exe` → **Anclar a la barra de tareas** (o crea un acceso directo en el escritorio).
+
+> Consejo: en el teléfono, usa **"Agregar a la pantalla de inicio"** en el menú del navegador para abrirlo como una app, a pantalla completa.
+
+<p align="center"><img src="docs/phone.png" width="260" alt="Pantalla del trackpad en el teléfono"></p>
+
+## Gestos
+
+| Gesto | Acción |
+|---|---|
+| Mover 1 dedo | Mueve el cursor |
+| Tocar | Clic |
+| Tocar con 2 dedos | Clic derecho |
+| Tocar con 3 dedos | Clic central |
+| Deslizar 2 dedos | Desplazar (scroll) |
+| Pellizcar | Zoom (Ctrl + rueda) |
+| Mantener pulsado y mover | Arrastrar |
+| Deslizar 3 dedos ← → | Cambiar de app (Alt+Tab) |
+| Deslizar 3 dedos ↑ / ↓ | Vista de tareas / mostrar el escritorio |
+
+Abajo tienes los botones **Izquierdo** y **Derecho**, el botón de **teclado** (usa el teclado del teléfono) y el botón **⌘** con teclas especiales, atajos (copiar, pegar, deshacer…) y controles de multimedia.
+
+## Problemas frecuentes
+
+**El teléfono no abre la página.**
+- Comprueba que el teléfono esté en el mismo Wi-Fi que el PC, no en datos móviles.
+- Si tu Wi-Fi está marcado como red **pública** en Windows, cámbialo a **privada**: *Configuración → Red e Internet → Wi-Fi → (tu red) → Tipo de perfil de red → Privada*.
+- Si cerraste el aviso del Firewall sin permitir, busca *"Permitir una aplicación a través del Firewall de Windows"* y activa **RemoteTrackpad**.
+
+**El antivirus avisa del programa.** Es un falso positivo frecuente en programas hechos con Python y PyInstaller. El código está aquí a la vista. Si prefieres, puedes [compilarlo tú mismo](#para-desarrolladores).
+
+**La ventana no se abre.** Remote Trackpad usa Microsoft Edge (viene con Windows) o Google Chrome para mostrar su ventana.
+
+## Seguridad
+
+- Al abrirse, solo escucha en el propio PC. Para que el teléfono se conecte tienes que pulsar **Permitir desde el Wi-Fi** cada vez.
+- Cada conexión necesita un enlace secreto (el del QR). Con **Cambiar el enlace** invalidas todos los anteriores.
+- En la ventana ves quién está conectado y puedes **pausar** el control o **desconectar** un teléfono.
+- Mientras esté abierto al Wi-Fi, cualquiera de tu red que tenga el QR puede controlar el PC. Desactívalo cuando termines.
+- No envía nada a internet: todo ocurre dentro de tu red local.
+
+## Limitaciones conocidas
+
+- El Bloc de notas de Windows 11 puede perder letras cuando se escribe muy rápido. Para textos largos, activa la barra de texto en Ajustes: pega el texto de una vez (usa el portapapeles del PC).
+- Sin HTTPS, el navegador no puede mantener encendida la pantalla del teléfono.
+
+---
+
+## Para desarrolladores
 
 Requiere Windows y Python 3.
 
@@ -13,79 +85,41 @@ py -m pip install -r requirements.txt
 py app\server.py --app
 ```
 
-El `Remote Trackpad.exe` no está en el repositorio: es solo un lanzador sin consola. Para generarlo, usa el comando de compilación que hay al principio de `app\launcher\Launcher.cs`.
+### Compilar el .exe
 
-## Uso
+```
+py -m pip install -r requirements.txt pyinstaller
+py tools\build_exe.py
+```
 
-### App de escritorio (recomendado)
+Sale en `dist\RemoteTrackpad.exe`. Los íconos se generan desde `app\icon.svg` con `py tools\build_icons.py`. Las imágenes de este README se generan con `py tools\screens.py`. Ambos usan Chrome en modo headless.
 
-1. Doble clic en **`Remote Trackpad.exe`** (en esta carpeta). Se abre su ventana.
-2. Pulsa **Permitir desde el Wi-Fi** y escanea el QR con la cámara del teléfono.
-3. Cerrar la ventana apaga todo. Si lo abres otra vez mientras está abierto, solo trae la ventana al frente.
+### Opciones de línea de comandos
 
-Para tenerlo a mano, clic derecho sobre `Remote Trackpad.exe`:
-- **Barra de tareas:** "Mostrar más opciones" → "Anclar a la barra de tareas".
-- **Escritorio:** "Mostrar más opciones" → "Enviar a" → "Escritorio (crear acceso directo)".
-
-Deja el `.exe` dentro de esta carpeta: usa los archivos de `app\`. Si mueves la carpeta entera, vuelve a anclarlo.
-
-En la ventana ves quién está conectado y puedes **pausar**, **desconectar** un teléfono o **cambiar el enlace**. Al abrirla empieza siempre en "Solo este PC". Registro: `%LOCALAPPDATA%\RemoteTrackpad\app.log` (sin el token).
-
-### Consola
-
-`app\start.bat` abre el servidor en el Wi-Fi desde la consola (pide confirmación) y muestra el QR en `http://127.0.0.1:8765/qr`.
-
-`py app\server.py` (sin opciones) escucha solo en `127.0.0.1`, para probar en el propio PC.
+`py app\server.py` sin opciones escucha solo en `127.0.0.1`, para probar en el propio PC.
 
 | Opción | Efecto |
 |---|---|
-| `--app` | Abre la ventana de escritorio (empieza en "Solo este PC") |
+| `--app` | Abre la ventana de escritorio (empieza en "Solo este PC"). Es lo que hace el `.exe` con doble clic |
 | `--lan` | Escucha en toda la red local (pide confirmación) |
 | `--yes` | Omite la confirmación de `--lan` |
-| `--new-token` | Genera un token nuevo y termina; los enlaces anteriores dejan de funcionar |
-| `--relative` | Envía movimiento relativo puro, para juegos (Windows aplica su aceleración) |
+| `--new-token` | Genera un enlace nuevo y termina; los anteriores dejan de funcionar |
+| `--relative` | Envía movimiento relativo puro, para juegos |
 | `--port N` | Cambia el puerto (por defecto 8765) |
 
-Si el teléfono no carga la página: `app\firewall-setup.bat` como administrador, una vez.
+Al ejecutar desde el código, el token está en `app\token.txt`. Con el `.exe`, el token, el registro y el perfil de la ventana están en `%LOCALAPPDATA%\RemoteTrackpad\`. `app\launcher\Launcher.cs` es un lanzador sin consola para la versión con Python instalado.
 
-## Gestos
+### Pruebas
 
-- 1 dedo: mover el cursor (con aceleración ajustable).
-- Toque: clic. Toque con 2 dedos: clic derecho. Toque con 3 dedos: clic medio.
-- 2 dedos: scroll con inercia. Pellizco: zoom (Ctrl + rueda).
-- Mantener pulsado: arrastrar. También puedes mantener **Izq** y mover con otro dedo.
-- Deslizar 3 dedos: izquierda/derecha cambia de app (Alt+Tab), arriba abre la vista de tareas, abajo muestra el escritorio.
-- Botón de teclado: abre o cierra el teclado del teléfono (también se cierra con el botón Atrás).
-- Botón ⌘: teclas, atajos y multimedia, en pestañas. Atrás lo cierra.
-- Barra de texto (actívala en Ajustes): para dictado y textos largos. Los textos de más de 24 caracteres se pegan vía portapapeles; esto reemplaza lo que tengas en el portapapeles del PC.
-
-## Seguridad
-
-- Por defecto solo escucha en `127.0.0.1`. Abrirlo a la red requiere pulsar **Permitir desde el Wi-Fi** en la app, o `--lan` con confirmación.
-- La ventana de escritorio, `/app`, `/admin` y `/qr` solo responden a este PC (dirección y cabecera Host de loopback; `/admin` además pide una clave que cambia en cada arranque).
-- Toda conexión necesita el token de `token.txt`, que se compara en tiempo constante.
-- El token no se escribe cuando la salida va a un archivo de log.
-- Si el token se filtra: `py server.py --new-token`.
-- Al desconectarse el teléfono, el servidor suelta los botones del mouse. La página también los suelta si la app pasa a segundo plano.
-
-## Limitaciones conocidas
-
-- El Notepad de Windows 11 maneja mal la entrada sintética rápida y puede perder caracteres. Para textos largos usa la barra de texto (pega vía portapapeles). Otras apps (Tk, controles Win32) reciben todo correctamente.
-- La escritura va a unos 60 caracteres por segundo a propósito, por compatibilidad.
-- Sin HTTPS, el navegador no puede mantener la pantalla del teléfono encendida (Wake Lock).
-
-## Pruebas
-
-Todo dentro de `app\`. El lanzador se recompila con el comando que hay al principio de `app\launcher\Launcher.cs` (usa el compilador de C# que trae Windows).
-
-`tests/kb_test.py` toma el teclado unos segundos. Solo escribe en su propia ventana, comprueba el foco antes de cada pulsación y aborta si no lo tiene. Hace un número fijo de intentos y nunca usa taskkill.
-
-```
-py tests\kb_test.py --i-understand --attempts 1
-```
+Todas se ejecutan dentro de `app\`.
 
 - `tests/unit_test.py`: lógica del servidor, sin enviar ninguna entrada real.
 - `tests/admin_test.py PUERTO CLAVE`: protocolo de la ventana de escritorio contra un servidor local (`RT_TEST_ADMIN_KEY=CLAVE py server.py --port PUERTO`). No envía entrada.
-- `tests/ui_check.py kbbug`: reproduce el fallo de Android "Atrás cierra el teclado y se vuelve a abrir". `ui_check.py shots DIR`: capturas de todos los estados.
+- `tests/ui_check.py kbbug`: reproduce el fallo de Android "Atrás cierra el teclado y se vuelve a abrir". `ui_check.py shots DIR` toma capturas de todos los estados.
 - `tests/cdp_phone.py debugkb`: Chrome headless emulando un teléfono táctil, con la conexión simulada. No toca el PC.
 - `tests/cdp_phone.py live URL`: demo real desde un "teléfono" emulado. Mueve el cursor y escribe; úsalo con `tests/receiver.py` abierto.
+- `tests/kb_test.py --i-understand --attempts 1`: toma el teclado unos segundos. Solo escribe en su propia ventana, comprueba el foco antes de cada pulsación y aborta si no lo tiene.
+
+## Licencia
+
+[MIT](LICENSE) © Jorge Stalin Ortega

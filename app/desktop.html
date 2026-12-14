@@ -5,71 +5,89 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="google" content="notranslate">
+<link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <title>Remote Trackpad</title>
 <style>
   :root{--bg:#0f1013;--s1:#17181c;--s2:#1f2126;--line:#2a2d33;--txt:#e8e9ec;--dim:#8e929b;
-        --acc:#f2b84b;--on-acc:#1d1503;--ok:#3ecf8e;--bad:#f07167;--ease:cubic-bezier(.23,1,.32,1)}
+        --acc:#f2b84b;--acc2:#ee9a2c;--on-acc:#1d1503;--ok:#3ecf8e;--bad:#f07167;--ease:cubic-bezier(.23,1,.32,1)}
   *{box-sizing:border-box}
   [hidden]{display:none!important}
   html,body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+  body{background:radial-gradient(120% 60% at 50% -10%,#2a2112 0%,rgba(42,33,18,0) 60%) no-repeat,var(--bg);min-height:100vh}
   button{font:inherit;color:inherit;cursor:pointer}
   :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
   svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
-  main{max-width:520px;margin:0 auto;padding:18px 18px 22px;display:flex;flex-direction:column;gap:14px;min-height:100vh}
+  main{max-width:540px;margin:0 auto;padding:20px 18px 22px;display:flex;flex-direction:column;gap:14px;min-height:100vh}
+  ::-webkit-scrollbar{width:10px} ::-webkit-scrollbar-thumb{background:var(--line);border-radius:10px;border:3px solid var(--bg)}
 
-  header{display:flex;align-items:center;gap:10px}
-  header img{width:28px;height:28px}
-  header h1{font-size:16px;font-weight:600;margin:0;flex:1}
-  .pill{display:flex;align-items:center;gap:8px;height:28px;padding:0 12px 0 10px;border-radius:999px;border:1px solid var(--line);background:var(--s1);font-size:12px;color:var(--dim);white-space:nowrap}
+  header{display:flex;align-items:center;gap:12px;padding:2px 2px 4px}
+  header img{width:42px;height:42px;filter:drop-shadow(0 6px 14px rgba(238,154,44,.28))}
+  header .t{flex:1;min-width:0}
+  header h1{font:700 17px/1.2 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;margin:0;letter-spacing:-.01em}
+  header .t small{color:var(--dim);font-size:12px}
+  .pill{display:flex;align-items:center;gap:8px;height:30px;padding:0 12px 0 10px;border-radius:999px;border:1px solid var(--line);background:var(--s1);font-size:12px;color:var(--dim);white-space:nowrap}
   .pill i{width:8px;height:8px;border-radius:999px;background:var(--dim)}
-  .pill.lan{color:var(--txt)} .pill.lan i{background:var(--ok)}
+  .pill.lan{color:var(--txt);border-color:rgba(62,207,142,.35)} .pill.lan i{background:var(--ok);box-shadow:0 0 0 4px rgba(62,207,142,.15)}
   .pill.paused{color:var(--acc);border-color:var(--acc)} .pill.paused i{background:var(--acc)}
   .pill.err i{background:var(--bad)}
 
-  .card{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:18px}
-  h2{font-size:20px;font-weight:600;margin:0 0 6px}
-  h3{font-size:12px;font-weight:600;color:var(--dim);margin:0 0 10px;text-transform:none}
+  .card{background:linear-gradient(180deg,#1a1b20,var(--s1));border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 1px 0 rgba(255,255,255,.03) inset,0 10px 30px rgba(0,0,0,.25)}
+  h2{font:700 21px/1.25 "Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;margin:0 0 6px;letter-spacing:-.01em}
+  h3{font-size:12px;font-weight:600;color:var(--dim);margin:0 0 12px;text-transform:uppercase;letter-spacing:.06em}
   p{margin:0;color:var(--dim)}
-  .btn{height:40px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--s2);display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
-  .btn:hover{border-color:#3a3e46}
-  .btn.pri{background:var(--acc);border-color:var(--acc);color:var(--on-acc);font-weight:600}
-  .btn.pri:hover{filter:brightness(1.06)}
-  .btn.quiet{background:none;border-color:transparent;color:var(--dim);padding:0 10px}
+  .btn{height:40px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--s2);display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;transition:background .15s,border-color .15s,transform .1s}
+  .btn:hover{border-color:#3a3e46;background:#24262c}
+  .btn:active{transform:scale(.98)}
+  .btn.pri{background:linear-gradient(180deg,#f6c463,var(--acc));border-color:var(--acc);color:var(--on-acc);font-weight:700;box-shadow:0 8px 22px rgba(242,184,75,.22)}
+  .btn.pri:hover{filter:brightness(1.05);background:linear-gradient(180deg,#f8ca6d,#f4bd55)}
+  .btn.quiet{background:none;border-color:transparent;color:var(--dim);padding:0 10px;box-shadow:none}
   .btn.quiet:hover{color:var(--txt);background:var(--s2)}
   .btn.danger{color:var(--bad)}
   .btn:disabled{opacity:.5;cursor:default}
 
   /* connect card */
-  #offState .btn.pri{margin-top:16px;height:44px}
-  .warn{display:flex;gap:10px;margin-top:14px;padding:12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);color:var(--dim);font-size:13px}
+  .hero{display:block;width:100%;height:auto;margin:-4px 0 14px}
+  #offState .btn.pri{margin-top:16px;height:48px;width:100%;font-size:15px}
+  .steps{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:8px}
+  .steps li{display:flex;align-items:center;gap:10px;color:var(--dim);font-size:13px}
+  .steps b{width:22px;height:22px;border-radius:999px;display:grid;place-items:center;flex:none;background:var(--s2);border:1px solid var(--line);color:var(--acc);font-size:12px}
+  .warn{display:flex;gap:10px;margin-top:14px;padding:12px;border-radius:8px;background:rgba(242,184,75,.06);border:1px solid rgba(242,184,75,.22);color:var(--dim);font-size:12.5px}
   .warn svg{color:var(--acc);margin-top:1px}
   #onState{display:none;text-align:center}
-  .qr{width:min(100%,220px);aspect-ratio:1;margin:14px auto 12px;padding:14px;background:#fff;border-radius:14px;display:grid;place-items:center}
+  .qrwrap{position:relative;width:min(100%,236px);margin:16px auto 12px}
+  .qrwrap::before{content:"";position:absolute;inset:-10px;border-radius:22px;background:radial-gradient(closest-side,rgba(242,184,75,.35),rgba(242,184,75,0));filter:blur(6px);z-index:0}
+  .qr{position:relative;z-index:1;width:100%;aspect-ratio:1;padding:14px;background:#fff;border-radius:16px;display:grid;place-items:center;box-shadow:0 0 0 4px rgba(242,184,75,.35)}
   .qr svg{width:100%;height:100%;stroke:none}
   .qr svg path{fill:#000}
-  .url{display:flex;align-items:center;gap:6px;margin:12px 0 0;padding:6px 6px 6px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);text-align:left}
+  .waiting{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--dim);margin-top:2px}
+  .waiting i{width:8px;height:8px;border-radius:999px;background:var(--acc);animation:pulse 1.4s ease-in-out infinite}
+  @keyframes pulse{50%{opacity:.25;transform:scale(.7)}}
+  .url{display:flex;align-items:center;gap:6px;margin:12px 0 0;padding:6px 6px 6px 12px;border-radius:10px;background:var(--bg);border:1px solid var(--line);text-align:left}
   .url code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:12px ui-monospace,"Cascadia Mono",Consolas,monospace;color:var(--dim)}
   .url .btn{height:30px;border-radius:8px;font-size:12px;padding:0 10px}
-  .help{margin-top:10px;font-size:12px}
+  .help{margin-top:12px;font-size:12px}
   .help summary{cursor:pointer;color:var(--dim);list-style:none}
   .help summary::-webkit-details-marker{display:none}
   .help summary:hover{color:var(--txt)}
   .help ul{margin:8px 0 0;padding-left:18px;color:var(--dim);text-align:left}
+  .help li{margin:4px 0}
 
   /* devices */
   .dev{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
   .dev:first-of-type{border-top:0;padding-top:0}
-  .dev .ico{width:36px;height:36px;border-radius:8px;background:var(--s2);display:grid;place-items:center;color:var(--ok)}
+  .dev .ico{position:relative;width:40px;height:40px;border-radius:12px;background:rgba(62,207,142,.1);border:1px solid rgba(62,207,142,.25);display:grid;place-items:center;color:var(--ok)}
+  .dev .ico::after{content:"";position:absolute;right:-3px;bottom:-3px;width:11px;height:11px;border-radius:999px;background:var(--ok);border:2px solid var(--s1)}
   .dev .meta{flex:1;min-width:0}
   .dev b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .dev small{color:var(--dim);font-size:12px}
-  .empty{display:flex;align-items:center;gap:12px;color:var(--dim)}
-  .empty .ico{width:36px;height:36px;border-radius:8px;border:1px dashed var(--line);display:grid;place-items:center}
+  .empty{display:flex;align-items:center;gap:12px;color:var(--dim);font-size:13px}
+  .empty .ico{width:40px;height:40px;border-radius:12px;border:1px dashed #3a3e46;display:grid;place-items:center;flex:none}
 
   /* rows */
   .row{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
   .row:first-of-type{border-top:0;padding-top:0}
+  .row:last-of-type{padding-bottom:0}
   .row .meta{flex:1}
   .row b{font-weight:600;display:block}
   .row small{color:var(--dim);font-size:12px}
@@ -83,8 +101,9 @@
   /* whole-window states */
   #veil{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px}
   #veil[hidden]{display:none}
+  #veil img{width:64px;height:64px;margin-bottom:6px;filter:drop-shadow(0 8px 20px rgba(238,154,44,.3))}
   #veil b{font-size:16px}
-  .spin{width:22px;height:22px;border-radius:999px;border:2px solid var(--line);border-top-color:var(--txt);animation:spin .8s linear infinite}
+  .spin{width:22px;height:22px;border-radius:999px;border:2px solid var(--line);border-top-color:var(--acc);animation:spin .8s linear infinite}
   @keyframes spin{to{transform:rotate(360deg)}}
   .fade{animation:fade .22s var(--ease)}
   @keyframes fade{from{opacity:0;transform:translateY(4px)}}
@@ -103,28 +122,49 @@
 <main id="main" hidden>
   <header>
     <img src="/icon.svg" alt="">
-    <h1>Remote Trackpad</h1>
+    <div class="t"><h1>Remote Trackpad</h1><small>Tu teléfono como trackpad</small></div>
     <span class="pill" id="pill" role="status" aria-live="polite"><i></i><span id="pillText">Solo este PC</span></span>
   </header>
 
   <section class="card" id="connect" aria-labelledby="connectTitle">
     <div id="offState">
+      <svg class="hero" viewBox="0 0 480 150" aria-hidden="true" style="stroke-width:3">
+        <defs><linearGradient id="hg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd476"/><stop offset="1" stop-color="#ee9a2c"/></linearGradient></defs>
+        <rect x="250" y="18" width="190" height="118" rx="12" fill="#1f2126" stroke="#3a3e46"/>
+        <rect x="262" y="30" width="166" height="94" rx="6" fill="#0f1013" stroke="none"/>
+        <path d="M330 136v8M310 146h60" stroke="#3a3e46"/>
+        <rect x="276" y="44" width="60" height="8" rx="4" fill="#2a2d33" stroke="none"/>
+        <rect x="276" y="60" width="110" height="8" rx="4" fill="#2a2d33" stroke="none"/>
+        <rect x="276" y="76" width="84" height="8" rx="4" fill="#2a2d33" stroke="none"/>
+        <path d="M372 84v24l6.3-5.8 4.4 9.6 4.4-2-4.3-9.5 8.6-.4z" fill="#fff" stroke="#1d1503" stroke-width="2.4"/>
+        <rect x="60" y="14" width="70" height="124" rx="14" fill="url(#hg)" stroke="none"/>
+        <rect x="68" y="26" width="54" height="98" rx="8" fill="#1d1503" stroke="none"/>
+        <circle cx="95" cy="76" r="15" fill="#f2b84b" opacity=".16" stroke="none"/><circle cx="95" cy="76" r="6" fill="#f2b84b" stroke="none"/>
+        <path d="M150 76c30-34 64-34 92 0" stroke="#f2b84b" stroke-dasharray="2 9" opacity=".9"/>
+        <path d="M185 40a26 26 0 0 1 22 0M178 30a40 40 0 0 1 36 0" stroke="#f2b84b" opacity=".55"/>
+      </svg>
       <h2 id="connectTitle">Conecta tu teléfono</h2>
-      <p>Para usar el teléfono como trackpad, este PC tiene que aceptar conexiones desde tu red Wi-Fi.</p>
+      <p>Usa tu teléfono como trackpad y teclado de este PC, sin instalar nada en el teléfono.</p>
+      <ol class="steps">
+        <li><b>1</b><span>Pulsa <strong style="color:var(--txt);font-weight:600">Permitir desde el Wi-Fi</strong>.</span></li>
+        <li><b>2</b><span>Escanea el código QR con la cámara del teléfono.</span></li>
+        <li><b>3</b><span>Listo: mueve el cursor con un dedo.</span></li>
+      </ol>
+      <button class="btn pri" id="bLanOn"><svg><use href="#i-wifi"/></svg>Permitir desde el Wi-Fi</button>
       <div class="warn"><svg><use href="#i-shield"/></svg>
         <span>Cualquier dispositivo de tu red que tenga el código QR podrá mover el mouse y escribir en este PC. Desactívalo cuando termines.</span></div>
-      <button class="btn pri" id="bLanOn"><svg><use href="#i-wifi"/></svg>Permitir desde el Wi-Fi</button>
     </div>
     <div id="onState">
       <h2>Escanea con la cámara del teléfono</h2>
       <p>El teléfono tiene que estar en el mismo Wi-Fi que este PC.</p>
-      <div class="qr" id="qr" aria-label="Código QR con el enlace del trackpad"></div>
+      <div class="qrwrap"><div class="qr" id="qr" aria-label="Código QR con el enlace del trackpad"></div></div>
+      <span class="waiting" id="waiting"><i></i>Esperando al teléfono…</span>
       <div class="url"><code id="url"></code><button class="btn" id="bCopy"><svg><use href="#i-copy"/></svg><span>Copiar</span></button></div>
       <details class="help"><summary>¿El teléfono no abre la página?</summary>
         <ul>
-          <li>Comprueba que el teléfono no esté usando datos móviles ni otra red.</li>
-          <li>Si Windows preguntó por el Firewall, permite el acceso a Python.</li>
-          <li>Como administrador, ejecuta <code>firewall-setup.bat</code> una vez.</li>
+          <li>Comprueba que el teléfono no esté usando datos móviles ni otra red Wi-Fi.</li>
+          <li>Si Windows mostró un aviso del Firewall, pulsa <b>Permitir acceso</b>.</li>
+          <li>Si tu Wi-Fi está marcado como red <b>pública</b> en Windows, cámbialo a <b>privada</b>: Configuración → Red e Internet → Wi-Fi → tu red.</li>
         </ul>
       </details>
     </div>
@@ -156,7 +196,7 @@
   </footer>
 </main>
 
-<div id="veil" role="alert"><span class="spin" id="vSpin"></span><b id="vTitle">Iniciando…</b><p id="vText"></p>
+<div id="veil" role="alert"><img src="/icon.svg" alt=""><span class="spin" id="vSpin"></span><b id="vTitle">Iniciando…</b><p id="vText"></p>
   <button class="btn" id="vBtn" hidden>Reintentar</button></div>
 
 <script>
@@ -215,6 +255,7 @@ function render(){
     $("#url").textContent = st.url;
   }
   $("#sPause").checked = st.paused;
+  $("#waiting").hidden = st.phones.length > 0;
 
   const list = $("#devices");
   if (!st.phones.length) {

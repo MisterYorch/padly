@@ -88,6 +88,8 @@ async def session(url, fn):
             proc.wait(5)
         except subprocess.TimeoutExpired:
             proc.kill()
+        import shutil
+        shutil.rmtree(prof, ignore_errors=True)   # don't leave the temp Chrome profile behind
 
 
 async def debug_kb(c):
