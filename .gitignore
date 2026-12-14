@@ -1,0 +1,8 @@
+# Secretos / datos locales
+app/token.txt
+*.log
+
+# Generados
+__pycache__/
+*.pyc
+Remote Trackpad.exe

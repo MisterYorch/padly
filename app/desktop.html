@@ -1,0 +1,257 @@
+﻿<!doctype html>
+<html lang="es" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta name="google" content="notranslate">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<title>Remote Trackpad</title>
+<style>
+  :root{--bg:#0f1013;--s1:#17181c;--s2:#1f2126;--line:#2a2d33;--txt:#e8e9ec;--dim:#8e929b;
+        --acc:#f2b84b;--on-acc:#1d1503;--ok:#3ecf8e;--bad:#f07167;--ease:cubic-bezier(.23,1,.32,1)}
+  *{box-sizing:border-box}
+  [hidden]{display:none!important}
+  html,body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+  button{font:inherit;color:inherit;cursor:pointer}
+  :focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+  svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;flex:none}
+  main{max-width:520px;margin:0 auto;padding:18px 18px 22px;display:flex;flex-direction:column;gap:14px;min-height:100vh}
+
+  header{display:flex;align-items:center;gap:10px}
+  header img{width:28px;height:28px}
+  header h1{font-size:16px;font-weight:600;margin:0;flex:1}
+  .pill{display:flex;align-items:center;gap:8px;height:28px;padding:0 12px 0 10px;border-radius:999px;border:1px solid var(--line);background:var(--s1);font-size:12px;color:var(--dim);white-space:nowrap}
+  .pill i{width:8px;height:8px;border-radius:999px;background:var(--dim)}
+  .pill.lan{color:var(--txt)} .pill.lan i{background:var(--ok)}
+  .pill.paused{color:var(--acc);border-color:var(--acc)} .pill.paused i{background:var(--acc)}
+  .pill.err i{background:var(--bad)}
+
+  .card{background:var(--s1);border:1px solid var(--line);border-radius:14px;padding:18px}
+  h2{font-size:20px;font-weight:600;margin:0 0 6px}
+  h3{font-size:12px;font-weight:600;color:var(--dim);margin:0 0 10px;text-transform:none}
+  p{margin:0;color:var(--dim)}
+  .btn{height:40px;padding:0 16px;border-radius:14px;border:1px solid var(--line);background:var(--s2);display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+  .btn:hover{border-color:#3a3e46}
+  .btn.pri{background:var(--acc);border-color:var(--acc);color:var(--on-acc);font-weight:600}
+  .btn.pri:hover{filter:brightness(1.06)}
+  .btn.quiet{background:none;border-color:transparent;color:var(--dim);padding:0 10px}
+  .btn.quiet:hover{color:var(--txt);background:var(--s2)}
+  .btn.danger{color:var(--bad)}
+  .btn:disabled{opacity:.5;cursor:default}
+
+  /* connect card */
+  #offState .btn.pri{margin-top:16px;height:44px}
+  .warn{display:flex;gap:10px;margin-top:14px;padding:12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);color:var(--dim);font-size:13px}
+  .warn svg{color:var(--acc);margin-top:1px}
+  #onState{display:none;text-align:center}
+  .qr{width:min(100%,220px);aspect-ratio:1;margin:14px auto 12px;padding:14px;background:#fff;border-radius:14px;display:grid;place-items:center}
+  .qr svg{width:100%;height:100%;stroke:none}
+  .qr svg path{fill:#000}
+  .url{display:flex;align-items:center;gap:6px;margin:12px 0 0;padding:6px 6px 6px 12px;border-radius:8px;background:var(--bg);border:1px solid var(--line);text-align:left}
+  .url code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:12px ui-monospace,"Cascadia Mono",Consolas,monospace;color:var(--dim)}
+  .url .btn{height:30px;border-radius:8px;font-size:12px;padding:0 10px}
+  .help{margin-top:10px;font-size:12px}
+  .help summary{cursor:pointer;color:var(--dim);list-style:none}
+  .help summary::-webkit-details-marker{display:none}
+  .help summary:hover{color:var(--txt)}
+  .help ul{margin:8px 0 0;padding-left:18px;color:var(--dim);text-align:left}
+
+  /* devices */
+  .dev{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid var(--line)}
+  .dev:first-of-type{border-top:0;padding-top:0}
+  .dev .ico{width:36px;height:36px;border-radius:8px;background:var(--s2);display:grid;place-items:center;color:var(--ok)}
+  .dev .meta{flex:1;min-width:0}
+  .dev b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .dev small{color:var(--dim);font-size:12px}
+  .empty{display:flex;align-items:center;gap:12px;color:var(--dim)}
+  .empty .ico{width:36px;height:36px;border-radius:8px;border:1px dashed var(--line);display:grid;place-items:center}
+
+  /* rows */
+  .row{display:flex;align-items:center;gap:14px;padding:12px 0;border-top:1px solid var(--line)}
+  .row:first-of-type{border-top:0;padding-top:0}
+  .row .meta{flex:1}
+  .row b{font-weight:600;display:block}
+  .row small{color:var(--dim);font-size:12px}
+  .sw{appearance:none;width:44px;height:26px;border-radius:999px;background:var(--line);position:relative;margin:0;flex:none;cursor:pointer;transition:background .15s}
+  .sw::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:999px;background:var(--txt);transition:transform .15s var(--ease)}
+  .sw:checked{background:var(--acc)} .sw:checked::after{transform:translateX(18px);background:var(--on-acc)}
+
+  footer{margin-top:auto;display:flex;align-items:center;gap:10px;padding-top:4px}
+  footer p{flex:1;font-size:12px}
+
+  /* whole-window states */
+  #veil{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center;padding:24px}
+  #veil[hidden]{display:none}
+  #veil b{font-size:16px}
+  .spin{width:22px;height:22px;border-radius:999px;border:2px solid var(--line);border-top-color:var(--txt);animation:spin .8s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .fade{animation:fade .22s var(--ease)}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0M12 19.5h.01"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.2 7.5 9.5 4.3-1.3 7.5-5 7.5-9.5V6z"/><path d="M12 8v4M12 15.5h.01"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5.5A1.5 1.5 0 0 0 14.5 4h-9A1.5 1.5 0 0 0 4 5.5v9A1.5 1.5 0 0 0 5.5 16H8"/></symbol>
+  <symbol id="i-power" viewBox="0 0 24 24"><path d="M12 3v8M6.4 6.6a8 8 0 1 0 11.2 0"/></symbol>
+</svg>
+
+<main id="main" hidden>
+  <header>
+    <img src="/icon.svg" alt="">
+    <h1>Remote Trackpad</h1>
+    <span class="pill" id="pill" role="status" aria-live="polite"><i></i><span id="pillText">Solo este PC</span></span>
+  </header>
+
+  <section class="card" id="connect" aria-labelledby="connectTitle">
+    <div id="offState">
+      <h2 id="connectTitle">Conecta tu teléfono</h2>
+      <p>Para usar el teléfono como trackpad, este PC tiene que aceptar conexiones desde tu red Wi-Fi.</p>
+      <div class="warn"><svg><use href="#i-shield"/></svg>
+        <span>Cualquier dispositivo de tu red que tenga el código QR podrá mover el mouse y escribir en este PC. Desactívalo cuando termines.</span></div>
+      <button class="btn pri" id="bLanOn"><svg><use href="#i-wifi"/></svg>Permitir desde el Wi-Fi</button>
+    </div>
+    <div id="onState">
+      <h2>Escanea con la cámara del teléfono</h2>
+      <p>El teléfono tiene que estar en el mismo Wi-Fi que este PC.</p>
+      <div class="qr" id="qr" aria-label="Código QR con el enlace del trackpad"></div>
+      <div class="url"><code id="url"></code><button class="btn" id="bCopy"><svg><use href="#i-copy"/></svg><span>Copiar</span></button></div>
+      <details class="help"><summary>¿El teléfono no abre la página?</summary>
+        <ul>
+          <li>Comprueba que el teléfono no esté usando datos móviles ni otra red.</li>
+          <li>Si Windows preguntó por el Firewall, permite el acceso a Python.</li>
+          <li>Como administrador, ejecuta <code>firewall-setup.bat</code> una vez.</li>
+        </ul>
+      </details>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="devTitle">
+    <h3 id="devTitle">Dispositivos conectados</h3>
+    <div id="devices"></div>
+  </section>
+
+  <section class="card" aria-label="Controles">
+    <div class="row">
+      <div class="meta"><b><label for="sPause">Pausar el control</label></b><small>Los teléfonos siguen conectados, pero no mueven nada.</small></div>
+      <input type="checkbox" class="sw" id="sPause">
+    </div>
+    <div class="row" id="lanRow">
+      <div class="meta"><b>Conexión desde el Wi-Fi</b><small id="lanSmall">Activada en el puerto 8765.</small></div>
+      <button class="btn" id="bLanOff">Desactivar</button>
+    </div>
+    <div class="row">
+      <div class="meta"><b>Cambiar el enlace</b><small id="tokSmall">Los enlaces y QR anteriores dejarán de funcionar.</small></div>
+      <button class="btn" id="bToken">Cambiar</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>Cerrar esta ventana apaga el trackpad.</p>
+    <button class="btn quiet danger" id="bQuit"><svg><use href="#i-power"/></svg>Apagar</button>
+  </footer>
+</main>
+
+<div id="veil" role="alert"><span class="spin" id="vSpin"></span><b id="vTitle">Iniciando…</b><p id="vText"></p>
+  <button class="btn" id="vBtn" hidden>Reintentar</button></div>
+
+<script>
+"use strict";
+const $ = s => document.querySelector(s);
+const KEY = new URLSearchParams(location.search).get("k") || sessionStorage.rt_admin || "";
+if (KEY) sessionStorage.rt_admin = KEY;
+if (location.search) history.replaceState(null, "", location.pathname);
+
+let ws = null, st = null, retry = 0, quitting = false, tokenArmed = 0;
+
+function veil(kind, title, text, btn){
+  const v = $("#veil");
+  $("#main").hidden = !!kind; $("#main").inert = !!kind;
+  if (!kind) { v.hidden = true; return; }
+  v.hidden = false;
+  $("#vSpin").hidden = kind !== "wait"; $("#vTitle").textContent = title; $("#vText").textContent = text || "";
+  $("#vBtn").hidden = !btn;
+}
+
+function connect(){
+  if (quitting) return;
+  if (!KEY) { veil("error", "Abre Remote Trackpad desde su acceso directo", "Esta página solo funciona dentro de la ventana de la app."); return; }
+  const sock = ws = new WebSocket(`ws://${location.host}/admin?k=${encodeURIComponent(KEY)}`);
+  sock.onopen = () => { retry = 0; };
+  sock.onmessage = e => { const m = JSON.parse(e.data); if (m.type === "state") { st = m; render(); veil(null); } };
+  sock.onclose = () => {
+    if (sock !== ws) return;
+    if (quitting) { veil("error", "Trackpad apagado", "Ya puedes cerrar esta ventana."); return; }
+    retry++;
+    if (retry > 12) { veil("error", "No se encuentra el servidor", "El proceso de Remote Trackpad se cerró. Vuelve a abrir la app.", true); return; }
+    if (retry > 2) veil("wait", "Reconectando…", "");          // a quick blip (Wi-Fi toggle) stays invisible
+    setTimeout(connect, Math.min(1500, 150 * retry));
+  };
+}
+$("#vBtn").onclick = () => { retry = 0; veil("wait", "Reconectando…"); connect(); };
+function cmd(o){ if (ws && ws.readyState === 1) ws.send(JSON.stringify(o)); }
+
+const ago = s => { const d = Math.max(0, Math.round(Date.now()/1000 - s));
+  return d < 60 ? "hace un momento" : d < 3600 ? `hace ${Math.floor(d/60)} min` : `hace ${Math.floor(d/3600)} h`; };
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+
+function render(){
+  if (!st) return;
+  const pill = $("#pill");
+  pill.className = "pill" + (st.paused ? " paused" : st.lan ? " lan" : "");
+  $("#pillText").textContent = st.paused ? "En pausa" : st.lan ? "Abierto al Wi-Fi" : "Solo este PC";
+  document.title = st.phones.length ? `Remote Trackpad · ${st.phones.length} conectado${st.phones.length > 1 ? "s" : ""}` : "Remote Trackpad";
+
+  $("#offState").style.display = st.lan ? "none" : "";
+  $("#onState").style.display = st.lan ? "block" : "none";
+  $("#lanRow").style.display = st.lan ? "" : "none";
+  $("#lanSmall").textContent = `Activada en ${st.ip}, puerto ${st.port}.`;
+  if (st.lan) {
+    $("#qr").innerHTML = st.qr || "<p style='color:#000'>Falta el paquete qrcode: py -m pip install qrcode</p>";
+    $("#url").textContent = st.url;
+  }
+  $("#sPause").checked = st.paused;
+
+  const list = $("#devices");
+  if (!st.phones.length) {
+    list.innerHTML = `<div class="empty"><span class="ico"><svg><use href="#i-phone"/></svg></span>
+      <span>${st.lan ? "Nadie conectado todavía. Escanea el QR con el teléfono." : "Nadie conectado. Permite el Wi-Fi para mostrar el QR."}</span></div>`;
+  } else {
+    list.innerHTML = st.phones.map(p => `<div class="dev fade"><span class="ico"><svg><use href="#i-phone"/></svg></span>
+      <span class="meta"><b>${esc(p.device)}</b><small>${esc(p.ip)} · conectado ${ago(p.since)}</small></span>
+      <button class="btn" data-kick="${p.id}">Desconectar</button></div>`).join("");
+  }
+}
+setInterval(render, 30000);   // refresh "hace N min"
+
+$("#devices").onclick = e => { const b = e.target.closest("[data-kick]"); if (b) { b.disabled = true; cmd({cmd:"kick", id:+b.dataset.kick}); } };
+$("#bLanOn").onclick = () => { $("#bLanOn").disabled = true; cmd({cmd:"lan", on:true}); setTimeout(() => $("#bLanOn").disabled = false, 1500); };
+$("#bLanOff").onclick = () => cmd({cmd:"lan", on:false});
+$("#sPause").onchange = e => cmd({cmd:"pause", on:e.target.checked});
+$("#bToken").onclick = () => {
+  const b = $("#bToken");
+  if (!tokenArmed) {                     // two-step: first click arms, second confirms
+    b.textContent = "Confirmar"; b.classList.add("pri");
+    $("#tokSmall").textContent = st && st.phones.length ? "Se desconectarán los teléfonos y tendrán que escanear el QR nuevo." : "Los enlaces y QR anteriores dejarán de funcionar.";
+    tokenArmed = setTimeout(disarm, 4000); return;
+  }
+  disarm(); cmd({cmd:"new_token"});
+};
+function disarm(){ clearTimeout(tokenArmed); tokenArmed = 0; const b = $("#bToken"); b.textContent = "Cambiar"; b.classList.remove("pri");
+  $("#tokSmall").textContent = "Los enlaces y QR anteriores dejarán de funcionar."; }
+$("#bCopy").onclick = async () => {
+  try { await navigator.clipboard.writeText(st.url); $("#bCopy span").textContent = "Copiado"; }
+  catch { $("#bCopy span").textContent = "No se pudo"; }
+  setTimeout(() => $("#bCopy span").textContent = "Copiar", 1500);
+};
+$("#bQuit").onclick = () => { quitting = true; cmd({cmd:"quit"}); veil("wait", "Apagando…"); setTimeout(() => window.close(), 300); };
+
+veil("wait", "Iniciando…");
+connect();
+</script>
+</body>
+</html>
