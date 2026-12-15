@@ -1,4 +1,4 @@
-# Remote Trackpad — design contract
+# Padly — design contract
 
 Shared by the phone page (`index.html`) and the desktop window (`desktop.html`).
 

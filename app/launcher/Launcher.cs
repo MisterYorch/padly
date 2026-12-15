@@ -1,7 +1,7 @@
-// Remote Trackpad launcher: starts app\server.py --app with no console window.
+// Padly launcher: starts app\server.py --app with no console window.
 // Build (no install needed, the compiler ships with Windows):
 //   C:\Windows\Microsoft.NET\Framework64\v4.0.30319\csc.exe /nologo /target:winexe
-//     /win32icon:app\icon.ico /out:"Remote Trackpad.exe" app\launcher\Launcher.cs
+//     /win32icon:app\icon.ico /out:"Padly.exe" app\launcher\Launcher.cs
 using System;
 using System.Diagnostics;
 using System.IO;
@@ -16,13 +16,13 @@ static class Launcher
         string server = Path.Combine(root, "app", "server.py");
         if (!File.Exists(server))
         {
-            Fail("No se encuentra app\\server.py junto a este programa.\nDeja Remote Trackpad.exe dentro de su carpeta; para el escritorio usa un acceso directo.");
+            Fail("No se encuentra app\\server.py junto a este programa.\nDeja Padly.exe dentro de su carpeta; para el escritorio usa un acceso directo.");
             return 1;
         }
         string python = FindPython();
         if (python == null)
         {
-            Fail("No se encontró Python. Instálalo desde python.org o Microsoft Store y vuelve a abrir Remote Trackpad.");
+            Fail("No se encontró Python. Instálalo desde python.org o Microsoft Store y vuelve a abrir Padly.");
             return 1;
         }
         var psi = new ProcessStartInfo(python, "\"" + server + "\" --app")
@@ -39,7 +39,7 @@ static class Launcher
     static string FindPython()
     {
         string cached = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                                     "RemoteTrackpad", "python-path.txt");
+                                     "Padly", "python-path.txt");
         try
         {
             if (File.Exists(cached))
@@ -77,6 +77,6 @@ static class Launcher
 
     static void Fail(string msg)
     {
-        MessageBox.Show(msg, "Remote Trackpad", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+        MessageBox.Show(msg, "Padly", MessageBoxButtons.OK, MessageBoxIcon.Warning);
     }
 }

@@ -7,7 +7,7 @@
 <meta name="google" content="notranslate">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
-<title>Remote Trackpad</title>
+<title>Padly</title>
 <style>
   :root{--bg:#0f1013;--s1:#17181c;--s2:#1f2126;--line:#2a2d33;--txt:#e8e9ec;--dim:#8e929b;
         --acc:#f2b84b;--acc2:#ee9a2c;--on-acc:#1d1503;--ok:#3ecf8e;--bad:#f07167;--ease:cubic-bezier(.23,1,.32,1)}
@@ -122,7 +122,7 @@
 <main id="main" hidden>
   <header>
     <img src="/icon.svg" alt="">
-    <div class="t"><h1>Remote Trackpad</h1><small>Tu teléfono como trackpad</small></div>
+    <div class="t"><h1>Padly</h1><small>Tu teléfono como trackpad</small></div>
     <span class="pill" id="pill" role="status" aria-live="polite"><i></i><span id="pillText">Solo este PC</span></span>
   </header>
 
@@ -219,7 +219,7 @@ function veil(kind, title, text, btn){
 
 function connect(){
   if (quitting) return;
-  if (!KEY) { veil("error", "Abre Remote Trackpad desde su acceso directo", "Esta página solo funciona dentro de la ventana de la app."); return; }
+  if (!KEY) { veil("error", "Abre Padly desde su acceso directo", "Esta página solo funciona dentro de la ventana de la app."); return; }
   const sock = ws = new WebSocket(`ws://${location.host}/admin?k=${encodeURIComponent(KEY)}`);
   sock.onopen = () => { retry = 0; };
   sock.onmessage = e => { const m = JSON.parse(e.data); if (m.type === "state") { st = m; render(); veil(null); } };
@@ -227,7 +227,7 @@ function connect(){
     if (sock !== ws) return;
     if (quitting) { veil("error", "Trackpad apagado", "Ya puedes cerrar esta ventana."); return; }
     retry++;
-    if (retry > 12) { veil("error", "No se encuentra el servidor", "El proceso de Remote Trackpad se cerró. Vuelve a abrir la app.", true); return; }
+    if (retry > 12) { veil("error", "No se encuentra el servidor", "El proceso de Padly se cerró. Vuelve a abrir la app.", true); return; }
     if (retry > 2) veil("wait", "Reconectando…", "");          // a quick blip (Wi-Fi toggle) stays invisible
     setTimeout(connect, Math.min(1500, 150 * retry));
   };
@@ -244,7 +244,7 @@ function render(){
   const pill = $("#pill");
   pill.className = "pill" + (st.paused ? " paused" : st.lan ? " lan" : "");
   $("#pillText").textContent = st.paused ? "En pausa" : st.lan ? "Abierto al Wi-Fi" : "Solo este PC";
-  document.title = st.phones.length ? `Remote Trackpad · ${st.phones.length} conectado${st.phones.length > 1 ? "s" : ""}` : "Remote Trackpad";
+  document.title = st.phones.length ? `Padly · ${st.phones.length} conectado${st.phones.length > 1 ? "s" : ""}` : "Padly";
 
   $("#offState").style.display = st.lan ? "none" : "";
   $("#onState").style.display = st.lan ? "block" : "none";

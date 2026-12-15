@@ -1,4 +1,4 @@
-"""Remote Trackpad - control mouse & keyboard of this PC from a phone/tablet browser.
+"""Padly - control mouse & keyboard of this PC from a phone/tablet browser.
 
 Run:  py server.py --app     desktop window (QR, devices, pause)
       py server.py --lan     console only, open to the Wi-Fi (asks first)
@@ -26,9 +26,9 @@ from websockets.exceptions import ConnectionClosed
 from websockets.datastructures import Headers
 from websockets.http11 import Response
 
-FROZEN = getattr(sys, "frozen", False)           # running as the single-file RemoteTrackpad.exe
+FROZEN = getattr(sys, "frozen", False)           # running as the single-file Padly.exe
 HERE = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))   # bundled pages and icons
-DATA_DIR = Path(os.environ.get("LOCALAPPDATA", str(HERE))) / "RemoteTrackpad"   # token, log, window profile
+DATA_DIR = Path(os.environ.get("LOCALAPPDATA", str(HERE))) / "Padly"   # token, log, window profile
 
 # --------------------------------------------------------------------------- #
 #  Win32 SendInput
@@ -587,7 +587,7 @@ def qr_svg(url):
 
 def qr_page(url):
     svg = qr_svg(url) or "<p>(instala el paquete 'qrcode': py -m pip install qrcode)</p>"
-    return f"""<!doctype html><html lang="es"><meta charset="utf-8"><title>Remote Trackpad - QR</title>
+    return f"""<!doctype html><html lang="es"><meta charset="utf-8"><title>Padly - QR</title>
 <style>body{{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
 background:#101114;color:#e7e8ea;font:16px system-ui,Segoe UI,sans-serif;text-align:center}}
 .qr{{background:#fff;padding:20px;border-radius:14px}} .qr svg{{width:min(70vmin,420px);height:auto;display:block}}
@@ -662,7 +662,7 @@ def focus_existing_window():
         if u.IsWindowVisible(hwnd):
             u.GetWindowTextW(hwnd, buf, 256)
             u.GetClassNameW(hwnd, cls, 64)
-            if buf.value.startswith("Remote Trackpad") and cls.value == "Chrome_WidgetWin_1":
+            if buf.value.startswith("Padly") and cls.value == "Chrome_WidgetWin_1":
                 found.append(hwnd)
         return True
     u.EnumWindows(cb, 0)
@@ -692,12 +692,12 @@ async def window_watchdog():
 
 
 def alert(text):
-    ctypes.windll.user32.MessageBoxW(None, text, "Remote Trackpad", 0x30)
+    ctypes.windll.user32.MessageBoxW(None, text, "Padly", 0x30)
 
 
 async def main():
     global TOKEN, RESTART
-    ap = argparse.ArgumentParser(description="Remote Trackpad server")
+    ap = argparse.ArgumentParser(description="Padly server")
     ap.add_argument("--port", type=int, default=8765)
     ap.add_argument("--app", action="store_true",
                     help="open the desktop control window (starts local-only; enable Wi-Fi there)")
@@ -760,7 +760,7 @@ async def main():
         async with srv:
             shown = phone_url() if tty else phone_url().replace(TOKEN, "<see token.txt>")
             print("=" * 60)
-            print(f" Remote Trackpad listening on {host}:{args.port}"
+            print(f" Padly listening on {host}:{args.port}"
                   + (" (your Wi-Fi)" if STATE["lan"] else " (this PC only)"))
             print(f"   {shown}")
             print("=" * 60)
@@ -797,5 +797,5 @@ if __name__ == "__main__":
         if "--app" in sys.argv or (FROZEN and len(sys.argv) == 1):   # no console to show it in: tell the user
             import traceback
             traceback.print_exc()
-            alert(f"Remote Trackpad se cerró por un error:\n{e}\n\nDetalles en {APPDATA_DIR / 'app.log'}")
+            alert(f"Padly se cerró por un error:\n{e}\n\nDetalles en {APPDATA_DIR / 'app.log'}")
         raise

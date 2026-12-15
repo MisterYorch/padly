@@ -32,7 +32,7 @@ async def phone_shots(c, out):
     await c.js("closeTopLayer()"); await asyncio.sleep(0.3)
     await tap(c, "#bSet"); await shot(c, f"{out}/phone-4-settings.png")
     await c.js("closeTopLayer()"); await asyncio.sleep(0.3)
-    await c.js("setPill('', 'Sin conexión'); notice('wait','Buscando el PC…','Comprueba que Remote Trackpad siga abierto en el PC y que ambos estén en el mismo Wi-Fi.')")
+    await c.js("setPill('', 'Sin conexión'); notice('wait','Buscando el PC…','Comprueba que Padly siga abierto en el PC y que ambos estén en el mismo Wi-Fi.')")
     await shot(c, f"{out}/phone-5-retrying.png")
     await c.js("setPill('', 'Desconectado'); notice('info','Desconectado desde el PC','Alguien cerró esta sesión en la ventana del PC.','Volver a conectar',()=>{})")
     await shot(c, f"{out}/phone-6-kicked.png")
@@ -82,7 +82,7 @@ async def desk_shots(c, out, qr):
     await shot(c, f"{out}/desk-2-local-only.png")
     await c.js(f"st = {json.dumps(dict(st, phones=[], paused=True))}; render()"); await asyncio.sleep(0.2)
     await shot(c, f"{out}/desk-3-lan-empty-paused.png")
-    await c.js("quitting = false; veil('error','No se encuentra el servidor','El proceso de Remote Trackpad se cerró. Vuelve a abrir la app.', true)")
+    await c.js("quitting = false; veil('error','No se encuentra el servidor','El proceso de Padly se cerró. Vuelve a abrir la app.', true)")
     await shot(c, f"{out}/desk-4-error.png")
     return {"ok": True}
 

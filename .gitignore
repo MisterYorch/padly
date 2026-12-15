@@ -5,7 +5,7 @@ app/token.txt
 # Generados
 __pycache__/
 *.pyc
-Remote Trackpad.exe
+Padly.exe
 
 # Build output
 build/

@@ -7,11 +7,13 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0f1013">
+<meta name="application-name" content="Padly">
+<meta name="apple-mobile-web-app-title" content="Padly">
 <link rel="manifest" href="/manifest.json">
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="icon" href="/icon-192.png" sizes="192x192" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<title>Remote Trackpad</title>
+<title>Padly</title>
 <style>
   :root{--bg:#0f1013;--s1:#17181c;--s2:#1f2126;--line:#2a2d33;--txt:#e8e9ec;--dim:#8e929b;
         --acc:#f2b84b;--on-acc:#1d1503;--ok:#3ecf8e;--bad:#f07167;--ease:cubic-bezier(.23,1,.32,1)}
@@ -316,7 +318,7 @@ function connect(){
   clearTimeout(reconnectT);
   if (stopped || (ws && ws.readyState <= 1)) return;
   if (!TOKEN) { stopped = true; setPill("", "Sin enlace");
-    notice("info", "Falta el enlace", "Abre esta página escaneando el QR que muestra Remote Trackpad en el PC."); return; }
+    notice("info", "Falta el enlace", "Abre esta página escaneando el QR que muestra Padly en el PC."); return; }
   const proto = location.protocol === "https:" ? "wss" : "ws";
   const sock = ws = new WebSocket(`${proto}://${location.host}/ws?t=${encodeURIComponent(TOKEN)}`);
   if (retry === 0) { setPill("wait", "Conectando…"); }
@@ -326,7 +328,7 @@ function connect(){
     if (e.code === 4003 || e.code === 4002) {
       stopped = true; localStorage.removeItem("rt_token"); setPill("", "Enlace no válido");
       notice("info", e.code === 4002 ? "El enlace cambió" : "Enlace no válido",
-        "Escanea de nuevo el QR que aparece en la ventana de Remote Trackpad del PC."); return;
+        "Escanea de nuevo el QR que aparece en la ventana de Padly del PC."); return;
     }
     if (e.code === 4001) {
       stopped = true; setPill("", "Desconectado");
@@ -335,7 +337,7 @@ function connect(){
     }
     retry++;
     setPill("", "Sin conexión");
-    notice("wait", "Buscando el PC…", retry > 3 ? "Comprueba que Remote Trackpad siga abierto en el PC y que ambos estén en el mismo Wi-Fi." : "");
+    notice("wait", "Buscando el PC…", retry > 3 ? "Comprueba que Padly siga abierto en el PC y que ambos estén en el mismo Wi-Fi." : "");
     reconnectT = setTimeout(connect, Math.min(3000, 300 * retry));
   };
   sock.onmessage = e => {
