@@ -1,87 +1,81 @@
-<p align="center"><img src="docs/banner.png" alt="Padly: usa tu teléfono como trackpad y teclado de tu PC" width="100%"></p>
+<img src="docs/banner.png" alt="Padly" width="100%">
 
 # Padly
 
-Usa tu teléfono como **trackpad y teclado** de tu PC con Windows, por Wi-Fi. En el teléfono no hay que instalar nada: funciona en el navegador.
+Padly convierte tu teléfono en el trackpad y el teclado de tu PC con Windows. Se conectan por Wi-Fi y en el teléfono no se instala nada: el trackpad se abre en el navegador al escanear un código QR.
 
-## ⬇️ Descargar
+## Descargar
 
-### [**Descargar Padly.exe**](https://github.com/MisterYorch/padly/releases/latest/download/Padly.exe)
+[Padly.exe](https://github.com/MisterYorch/padly/releases/latest/download/Padly.exe) (Windows 10 y 11). Es un solo archivo, no necesita instalación. Las versiones anteriores están en [Releases](https://github.com/MisterYorch/padly/releases).
 
-Es **un solo archivo**: no hay que instalar nada ni descomprimir carpetas. Necesitas:
-
-- Windows 10 u 11.
-- El teléfono (Android o iPhone) conectado al **mismo Wi-Fi** que el PC.
-
-Todas las versiones están en [Releases](https://github.com/MisterYorch/padly/releases).
+El teléfono, Android o iPhone, tiene que estar en el mismo Wi-Fi que el PC.
 
 ## Cómo se usa
 
-| 1. Abre el programa | 2. Escanea el QR |
+1. Abre `Padly.exe`.
+2. Pulsa "Permitir desde el Wi-Fi". Si Windows pregunta por el Firewall, elige "Permitir acceso".
+3. Escanea el QR con la cámara del teléfono.
+
+Para apagarlo, cierra la ventana. Para tenerlo a mano, haz clic derecho sobre el archivo y elige "Anclar a la barra de tareas".
+
+La primera vez, Windows puede mostrar "Windows protegió su PC", porque Padly no tiene una firma digital de pago. Para abrirlo, pulsa "Más información" y luego "Ejecutar de todas formas".
+
+| Al abrir | Con un teléfono conectado |
 |---|---|
-| <img src="docs/desktop-start.png" width="300" alt="Ventana de Padly al abrirla"> | <img src="docs/desktop-connected.png" width="300" alt="Ventana con el código QR y un teléfono conectado"> |
+| <img src="docs/desktop-start.png" width="300" alt="Ventana de Padly al abrirla"> | <img src="docs/desktop-connected.png" width="300" alt="Ventana de Padly con el código QR y un teléfono conectado"> |
 
-1. **Abre `Padly.exe`** con doble clic. Se abre su ventana.
-   > La primera vez, Windows puede mostrar **"Windows protegió su PC"** porque el programa no tiene firma digital de pago. Pulsa **Más información → Ejecutar de todas formas**.
-2. Pulsa **Permitir desde el Wi-Fi**. Si Windows muestra un aviso del **Firewall**, pulsa **Permitir acceso**.
-3. **Escanea el código QR** con la cámara del teléfono y abre el enlace. Listo: tu teléfono ya es un trackpad.
+### En el teléfono
 
-Para cerrar el trackpad, cierra la ventana. Si quieres tenerlo a mano, clic derecho sobre el `.exe` → **Anclar a la barra de tareas** (o crea un acceso directo en el escritorio).
+Después de escanear el QR puedes guardar Padly en la pantalla de inicio para abrirlo como una app, a pantalla completa:
 
-### Padly como app en el teléfono
+- Android (Chrome): menú ⋮ → "Agregar a la pantalla principal".
+- iPhone (Safari): Compartir → "Agregar a inicio".
 
-Después de escanear el QR una vez, puedes dejar Padly en tu teléfono como si fuera una app, con su ícono y a pantalla completa:
+Si el PC cambia de dirección IP o cambias el enlace, escanea el QR otra vez.
 
-- **Android (Chrome):** menú ⋮ → **Agregar a la pantalla principal** (o **Instalar app**).
-- **iPhone (Safari):** botón Compartir → **Agregar a inicio**.
-
-La próxima vez solo abre Padly en el PC y toca el ícono en el teléfono.
-
-<p align="center"><img src="docs/phone.png" width="260" alt="Pantalla del trackpad en el teléfono"></p>
+<img src="docs/phone.png" width="260" alt="El trackpad en el teléfono">
 
 ## Gestos
 
 | Gesto | Acción |
 |---|---|
-| Mover 1 dedo | Mueve el cursor |
+| Mover 1 dedo | Mover el cursor |
 | Tocar | Clic |
 | Tocar con 2 dedos | Clic derecho |
 | Tocar con 3 dedos | Clic central |
-| Deslizar 2 dedos | Desplazar (scroll) |
+| Deslizar 2 dedos | Desplazar |
 | Pellizcar | Zoom (Ctrl + rueda) |
 | Mantener pulsado y mover | Arrastrar |
-| Deslizar 3 dedos ← → | Cambiar de app (Alt+Tab) |
-| Deslizar 3 dedos ↑ / ↓ | Vista de tareas / mostrar el escritorio |
+| Deslizar 3 dedos a los lados | Cambiar de app (Alt+Tab) |
+| Deslizar 3 dedos arriba / abajo | Vista de tareas / escritorio |
 
-Abajo tienes los botones **Izquierdo** y **Derecho**, el botón de **teclado** (usa el teclado del teléfono) y el botón **⌘** con teclas especiales, atajos (copiar, pegar, deshacer…) y controles de multimedia.
+La barra inferior tiene los botones izquierdo y derecho, el teclado del teléfono y un panel con teclas especiales, atajos y controles de multimedia.
 
 ## Problemas frecuentes
 
-**El teléfono no abre la página.**
-- Comprueba que el teléfono esté en el mismo Wi-Fi que el PC, no en datos móviles.
-- Si tu Wi-Fi está marcado como red **pública** en Windows, cámbialo a **privada**: *Configuración → Red e Internet → Wi-Fi → (tu red) → Tipo de perfil de red → Privada*.
-- Si cerraste el aviso del Firewall sin permitir, busca *"Permitir una aplicación a través del Firewall de Windows"* y activa **Padly**.
+El teléfono no abre la página:
+- Revisa que el teléfono esté en el mismo Wi-Fi que el PC y no en datos móviles.
+- Si Windows tiene tu Wi-Fi como red pública, cámbiala a privada en Configuración → Red e Internet → Wi-Fi → tu red → Tipo de perfil de red.
+- Si cerraste el aviso del Firewall sin permitir, busca "Permitir una aplicación a través del Firewall de Windows" y activa Padly.
 
-**El antivirus avisa del programa.** Es un falso positivo frecuente en programas hechos con Python y PyInstaller. El código está aquí a la vista. Si prefieres, puedes [compilarlo tú mismo](#para-desarrolladores).
+El antivirus marca el archivo: pasa a veces con programas empaquetados con PyInstaller. El código está en este repositorio y puedes [compilarlo tú mismo](#compilar).
 
-**La ventana no se abre.** Padly usa Microsoft Edge (viene con Windows) o Google Chrome para mostrar su ventana.
+La ventana no se abre: Padly muestra su ventana con Microsoft Edge, que viene con Windows, o con Google Chrome.
 
 ## Seguridad
 
-- Al abrirse, solo escucha en el propio PC. Para que el teléfono se conecte tienes que pulsar **Permitir desde el Wi-Fi** cada vez.
-- Cada conexión necesita un enlace secreto (el del QR). Con **Cambiar el enlace** invalidas todos los anteriores.
-- En la ventana ves quién está conectado y puedes **pausar** el control o **desconectar** un teléfono.
-- Mientras esté abierto al Wi-Fi, cualquiera de tu red que tenga el QR puede controlar el PC. Desactívalo cuando termines.
-- No envía nada a internet: todo ocurre dentro de tu red local.
+- Al abrirse, Padly solo escucha en el propio PC. El teléfono puede conectarse únicamente después de pulsar "Permitir desde el Wi-Fi", y hay que pulsarlo en cada inicio.
+- Cada conexión necesita el enlace secreto del QR. "Cambiar el enlace" invalida todos los anteriores.
+- La ventana muestra los teléfonos conectados y permite pausar el control o desconectarlos.
+- Mientras está abierto al Wi-Fi, cualquiera en tu red que tenga el QR puede controlar el PC.
+- No envía nada a internet. Ver [PRIVACY.md](PRIVACY.md).
 
-## Limitaciones conocidas
+## Limitaciones
 
-- El Bloc de notas de Windows 11 puede perder letras cuando se escribe muy rápido. Para textos largos, activa la barra de texto en Ajustes: pega el texto de una vez (usa el portapapeles del PC).
-- Sin HTTPS, el navegador no puede mantener encendida la pantalla del teléfono.
+- El Bloc de notas de Windows 11 puede perder letras si se escribe muy rápido. Para textos largos, activa la barra de texto en Ajustes, que pega el texto de una vez por el portapapeles.
+- Sin HTTPS, el navegador no puede evitar que se apague la pantalla del teléfono.
 
----
-
-## Para desarrolladores
+## Desarrollo
 
 Requiere Windows y Python 3.
 
@@ -92,45 +86,45 @@ py -m pip install -r requirements.txt
 py app\server.py --app
 ```
 
-### Compilar el .exe
+### Compilar
 
 ```
 py -m pip install -r requirements.txt pyinstaller
 py tools\build_exe.py
 ```
 
-Sale en `dist\Padly.exe`. El paquete de Microsoft Store se arma después con `py tools\build_msix.py RUTA\makeappx.exe` y sale en `dist\Padly.msix`. Los íconos se generan desde `app\icon.svg` con `py tools\build_icons.py`. Las imágenes de este README se generan con `py tools\screens.py`. Ambos usan Chrome en modo headless.
+El programa sale en `dist\Padly.exe`. Otros scripts de `tools\`:
+
+- `build_msix.py RUTA\makeappx.exe`: paquete de Microsoft Store en `dist\Padly.msix`.
+- `build_icons.py`: íconos a partir de `app\icon.svg`.
+- `screens.py`: las imágenes de este README.
 
 ### Opciones de línea de comandos
 
-`py app\server.py` sin opciones escucha solo en `127.0.0.1`, para probar en el propio PC.
+`py app\server.py` sin opciones escucha solo en `127.0.0.1`.
 
 | Opción | Efecto |
 |---|---|
-| `--app` | Abre la ventana de escritorio (empieza en "Solo este PC"). Es lo que hace el `.exe` con doble clic |
+| `--app` | Abre la ventana de escritorio (lo que hace el `.exe` con doble clic) |
 | `--lan` | Escucha en toda la red local (pide confirmación) |
 | `--yes` | Omite la confirmación de `--lan` |
-| `--new-token` | Genera un enlace nuevo y termina; los anteriores dejan de funcionar |
-| `--relative` | Envía movimiento relativo puro, para juegos |
-| `--port N` | Cambia el puerto (por defecto 8765) |
+| `--new-token` | Genera un enlace nuevo y termina |
+| `--relative` | Movimiento relativo puro, para juegos |
+| `--port N` | Puerto (por defecto 8765) |
 
-Al ejecutar desde el código, el token está en `app\token.txt`. Con el `.exe`, el token, el registro y el perfil de la ventana están en `%LOCALAPPDATA%\Padly\`. `app\launcher\Launcher.cs` es un lanzador sin consola para la versión con Python instalado.
+Desde el código, el token está en `app\token.txt`. Con el `.exe`, el token, el registro y el perfil de la ventana están en `%LOCALAPPDATA%\Padly\`.
 
 ### Pruebas
 
-Todas se ejecutan dentro de `app\`.
+Se ejecutan dentro de `app\`.
 
-- `tests/unit_test.py`: lógica del servidor, sin enviar ninguna entrada real.
-- `tests/admin_test.py PUERTO CLAVE`: protocolo de la ventana de escritorio contra un servidor local (`RT_TEST_ADMIN_KEY=CLAVE py server.py --port PUERTO`). No envía entrada.
-- `tests/ui_check.py kbbug`: reproduce el fallo de Android "Atrás cierra el teclado y se vuelve a abrir". `ui_check.py shots DIR` toma capturas de todos los estados.
-- `tests/cdp_phone.py debugkb`: Chrome headless emulando un teléfono táctil, con la conexión simulada. No toca el PC.
-- `tests/cdp_phone.py live URL`: demo real desde un "teléfono" emulado. Mueve el cursor y escribe; úsalo con `tests/receiver.py` abierto.
-- `tests/kb_test.py --i-understand --attempts 1`: toma el teclado unos segundos. Solo escribe en su propia ventana, comprueba el foco antes de cada pulsación y aborta si no lo tiene.
-
-## Privacidad
-
-Padly no recoge ni envía datos a internet. Detalles en [PRIVACY.md](PRIVACY.md).
+- `tests/unit_test.py`: lógica del servidor, sin enviar entrada real.
+- `tests/admin_test.py PUERTO CLAVE`: protocolo de la ventana de escritorio contra un servidor local (`RT_TEST_ADMIN_KEY=CLAVE py server.py --port PUERTO`).
+- `tests/ui_check.py kbbug` y `ui_check.py shots DIR`: fallo del teclado de Android y capturas de todos los estados.
+- `tests/cdp_phone.py debugkb`: Chrome headless emulando un teléfono, con la conexión simulada.
+- `tests/cdp_phone.py live URL`: mueve el cursor y escribe desde un teléfono emulado; úsalo con `tests/receiver.py` abierto.
+- `tests/kb_test.py --i-understand --attempts 1`: toma el teclado unos segundos y solo escribe en su propia ventana.
 
 ## Licencia
 
-[MIT](LICENSE) © Jorge Stalin Ortega
+[MIT](LICENSE). Jorge Stalin Ortega.
