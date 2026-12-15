@@ -47,7 +47,7 @@ async def shoot(jobs):
                 sid = None
                 if pre:   # runs before the page's own scripts
                     n += 1; sid = (await call(ws, n, "Page.addScriptToEvaluateOnNewDocument", source=pre))["identifier"]
-                url = str(src) if str(src).startswith("http") else Path(src).resolve().as_uri()
+                url = str(src) if str(src).startswith(("http", "file:")) else Path(src).resolve().as_uri()
                 n += 1; await call(ws, n, "Page.navigate", url=url)
                 await asyncio.sleep(.8)
                 if js:
