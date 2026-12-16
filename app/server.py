@@ -589,12 +589,12 @@ def qr_page(url):
     svg = qr_svg(url) or "<p>(instala el paquete 'qrcode': py -m pip install qrcode)</p>"
     return f"""<!doctype html><html lang="es"><meta charset="utf-8"><title>Padly - QR</title>
 <style>body{{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;
-background:#101114;color:#e7e8ea;font:16px system-ui,Segoe UI,sans-serif;text-align:center}}
-.qr{{background:#fff;padding:20px;border-radius:14px}} .qr svg{{width:min(70vmin,420px);height:auto;display:block}}
-code{{background:#1a1c20;padding:6px 10px;border-radius:8px;word-break:break-all}}</style>
+background:#bfe3ff;color:#191638;font:16px system-ui,Segoe UI,sans-serif;text-align:center}}
+.qr{{background:#fff;padding:min(9vmin,54px);border-radius:26px}} .qr svg{{width:min(62vmin,420px);height:auto;display:block}}
+code{{background:#fff;padding:6px 10px;border-radius:12px;word-break:break-all}}</style>
 <h2>Escanea con la cámara del teléfono</h2><div class="qr">{svg}</div>
 <p>El teléfono debe estar en el mismo Wi-Fi que este PC.</p><p><code>{url}</code></p>
-<p style="color:#8b8f97">Para apagar el trackpad, cierra la ventana del servidor (o Ctrl+C).</p></html>"""
+<p>Para apagar el trackpad, cierra la ventana del servidor (o Ctrl+C).</p></html>"""
 
 
 def print_qr(url):

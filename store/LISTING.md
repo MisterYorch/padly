@@ -68,9 +68,10 @@ Pausa el control o desconecta teléfonos desde el PC
 
 Screenshots (Desktop), en este orden:
 
-1. `store\screenshot-1.png`: "Escanea el QR y tu teléfono es el trackpad"
-2. `store\screenshot-2.png`: "Gestos como en un portátil"
-3. `store\screenshot-3.png`: "Tú decides quién se conecta"
+1. `store\screenshot-1.png`: "Tu teléfono mueve el PC"
+2. `store\screenshot-2.png`: "Seis gestos y ya lo manejas"
+3. `store\screenshot-3.png`: "Ves quién está conectado"
+4. `store\screenshot-4.png`: "También en horizontal"
 
 Store logos: opcional. Si lo pide, usa `app\icon-512.png` (cuadrado 1:1).
 

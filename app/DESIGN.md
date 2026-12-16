@@ -1,29 +1,31 @@
-# Padly — design contract
+# Padly: design contract
 
 Shared by the phone page (`index.html`) and the desktop window (`desktop.html`).
 
-- **Audience:** one person controlling their own Windows PC from the couch/bed, phone in one hand.
-- **Phone primary task:** move the cursor and click without looking at the phone. Typing and shortcuts are secondary and live in sheets, never on top of the pad.
-- **Desktop primary task:** connect a phone (QR) and always see who is controlling the PC, with pause and disconnect one click away.
-- **Category default / its opposite:** remote apps either fill the screen with a remote-control button grid, or show a bare grey rectangle. This one: the pad is the product and takes all spare space; everything else is a thumb-reach row and sheets that slide in under it.
+**Idea.** The PC has two pointers everybody knows: the arrow and the hand that appears over a link. The logo is that hand, whole, and its palm is a phone: what points on the screen is what you hold. The same hand tells the state of the window.
 
-## Tokens
+- **Audience:** one person controlling their own Windows PC from the couch, phone in one hand, often in the dark, looking at the TV and not at the phone.
+- **Phone:** the pad is the product and takes all spare space. Keys and settings are sheets. The drawn gesture lesson leaves after three touches and comes back from Ajustes.
+- **Desktop:** connect a phone and always see who controls the PC, with pause and disconnect one click away, all inside 460x820 without scrolling.
 
-| Token | Value | Use |
+## Colours
+
+| Name | Value | Use |
 |---|---|---|
-| `--bg` | `#0f1013` | page |
-| `--s1` | `#17181c` | surfaces (pad, sheets, cards) |
-| `--s2` | `#1f2126` | raised controls |
-| `--line` | `#2a2d33` | borders |
-| `--txt` | `#e8e9ec` | text |
-| `--dim` | `#8e929b` | secondary text (AA on `--bg` and `--s1`) |
-| `--acc` | `#f2b84b` | THE accent: active/pressed state, primary action, focus ring |
-| `--on-acc` | `#1d1503` | text on accent |
-| `--ok` | `#3ecf8e` | connected (semantic only) |
-| `--bad` | `#f07167` | error / disconnect (semantic only) |
+| Ink | `#191638` | text, outline of the hand, pad |
+| White | `#ffffff` | the hand, the fingers in the lesson |
+| Pink | `#f4568f` | the phone's screen, the touch, pause |
+| Sky | `#bfe3ff` | the PC window; pressed state on the phone |
+| Deep sky | `#93caf2` | secondary buttons |
+| Plum | `#5e1b45` | the phone page around the pad (never bright at night) |
 
-- One grey family (cool neutral). One accent.
-- Radius scale: **8** keys and inputs · **14** surfaces, big buttons, sheets · **999** pills and switches. Nothing else.
-- Type: system UI font (Segoe UI Variable / Roboto / SF). Ramp 12 · 14 · 16 · 20 · 28.
-- Icons: inline SVG, 24 grid, 1.75 stroke, round caps. No emoji in chrome.
-- Motion: sheets 220 ms ease-out `cubic-bezier(.23,1,.32,1)`; press feedback on press-in, background change only. `prefers-reduced-motion` → no slide.
+## Rules
+
+- Type: National Park 400 and 700 (SIL OFL 1.1, subset, embedded, `licenses/NationalPark-OFL.txt`).
+- Radii: 26/22 screens, 14/16 buttons, 12 keys. The capsule is only for fingers.
+- An outline only on the hand, never on panels. No shadows, no glow, no gradients.
+- States: open hand with the QR (waiting), hand with phone (connected), closed fist with bars (paused), folded finger (no server).
+- Icon: one `icon.svg`; under 28 px it switches by itself to a simpler drawing with a heavier outline.
+- QR: black on white, at least 4 modules of white on every side, at least 200 px.
+- Phone in landscape: keys beside the pad, Izquierdo and Derecho always visible, one per thumb.
+- Text contrast AA. Touch targets 44 px. Nothing animates under a moving finger. `prefers-reduced-motion` respected.

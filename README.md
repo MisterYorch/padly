@@ -20,9 +20,9 @@ Para apagarlo, cierra la ventana. Para tenerlo a mano, haz clic derecho sobre el
 
 La primera vez, Windows puede mostrar "Windows protegió su PC", porque Padly no tiene una firma digital de pago. Para abrirlo, pulsa "Más información" y luego "Ejecutar de todas formas".
 
-| Al abrir | Con un teléfono conectado |
+| Con el código | Con un teléfono conectado |
 |---|---|
-| <img src="docs/desktop-start.png" width="300" alt="Ventana de Padly al abrirla"> | <img src="docs/desktop-connected.png" width="300" alt="Ventana de Padly con el código QR y un teléfono conectado"> |
+| <img src="docs/desktop-qr.png" width="300" alt="Ventana de Padly con el código QR"> | <img src="docs/desktop-connected.png" width="300" alt="Ventana de Padly con un teléfono conectado"> |
 
 ### En el teléfono
 
@@ -33,7 +33,11 @@ Después de escanear el QR puedes guardar Padly en la pantalla de inicio para ab
 
 Si el PC cambia de dirección IP o cambias el enlace, escanea el QR otra vez.
 
-<img src="docs/phone.png" width="260" alt="El trackpad en el teléfono">
+| La primera vez | Con las teclas |
+|---|---|
+| <img src="docs/phone.png" width="260" alt="El trackpad en el teléfono con los gestos dibujados"> | <img src="docs/phone-keys.png" width="260" alt="El trackpad con el panel de teclas abierto"> |
+
+Los gestos dibujados desaparecen al usar el pad. Para verlos otra vez: Ajustes → "Mostrar los gestos en el pad".
 
 ## Gestos
 
@@ -97,7 +101,9 @@ El programa sale en `dist\Padly.exe`. Otros scripts de `tools\`:
 
 - `build_msix.py RUTA\makeappx.exe`: paquete de Microsoft Store en `dist\Padly.msix`.
 - `build_icons.py`: íconos a partir de `app\icon.svg`.
-- `screens.py`: las imágenes de este README.
+- `screens.py`: las imágenes de este README y las capturas de la Store.
+
+Las reglas de diseño están en [app/DESIGN.md](app/DESIGN.md).
 
 ### Opciones de línea de comandos
 
@@ -127,4 +133,4 @@ Se ejecutan dentro de `app\`.
 
 ## Licencia
 
-[MIT](LICENSE). Jorge Stalin Ortega.
+[MIT](LICENSE). Jorge Stalin Ortega. La tipografía National Park se usa bajo la [SIL Open Font License 1.1](licenses/NationalPark-OFL.txt).

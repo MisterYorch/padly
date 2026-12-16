@@ -22,7 +22,7 @@ jobs = [
     (page(192), APP / "icon-192.png", 192, 192, 1, True, ""),
     (page(512), APP / "icon-512.png", 512, 512, 1, True, ""),
     # iOS rounds the corners itself and dislikes transparency: full-bleed square on the brand colour
-    (page(180, 0, "#f6b44f"), APP / "apple-touch-icon.png", 180, 180, 1, False, ""),
+    (page(180, 0, "#bfe3ff"), APP / "apple-touch-icon.png", 180, 180, 1, False, ""),
 ]
 for s in (16, 20, 24, 32, 40, 48, 64, 128, 256):
     jobs.append((page(s), tmp / f"ico{s}.png", s, s, 1, True, ""))

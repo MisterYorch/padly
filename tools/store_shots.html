@@ -1,35 +1,20 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><style>
-  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:"Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;background:#0f1013;color:#e8e9ec}
-  .f{position:absolute;inset:0;display:none}
-  h1{position:absolute;left:120px;top:0;bottom:0;margin:auto 0;height:max-content;width:560px;font-size:64px;line-height:1.1;font-weight:700;letter-spacing:-.02em}
-  h1 small{display:block;font-size:30px;font-weight:400;color:#8e929b;margin-top:22px;line-height:1.4;letter-spacing:0}
-  .desk{position:absolute;width:480px;height:860px;object-fit:cover;object-position:top;border-radius:16px;outline:1px solid #2a2d33}
-  .phone{position:absolute;padding:12px;background:#17181c;border-radius:48px;outline:1px solid #2a2d33}
-  .phone img{width:100%;display:block;border-radius:38px}
-  table{position:absolute;left:1120px;top:200px;border-collapse:collapse;font-size:30px}
-  td{padding:18px 0;border-bottom:1px solid #2a2d33}
-  td:first-child{color:#f2b84b;width:340px;font-weight:600}
+<!doctype html><html lang="es"><head><meta charset="utf-8"><link rel="stylesheet" href="padly-font.css"><style>
+  html,body{margin:0;width:1920px;height:1080px;overflow:hidden;font-family:"National Park","Segoe UI",system-ui,sans-serif}
+  .f{position:absolute;inset:0;display:none;background:#bfe3ff;color:#191638}
+  .f.d{background:#5e1b45;color:#fff} .f.p{background:#f4568f}
+  h1{position:absolute;left:130px;top:0;bottom:0;margin:auto 0;height:max-content;width:640px;font-size:84px;line-height:1.04;font-weight:700;letter-spacing:-.015em}
+  h1 small{display:block;font-size:34px;font-weight:400;margin-top:30px;line-height:1.35;letter-spacing:0}
+  .win{position:absolute;width:560px;border-radius:26px;outline:8px solid #191638}
+  .ph{position:absolute;border-radius:44px;display:block}
+  .hand{position:absolute}
 </style></head><body>
-<div class="f" id="s1">
-  <h1>Tu teléfono es el trackpad del PC<small>Abre Padly en Windows, escanea el QR y listo. No se instala nada en el teléfono.</small></h1>
-  <img class="desk" src="../docs/desktop-connected.png" style="left:860px;top:90px">
-  <div class="phone" style="left:1420px;top:170px;width:360px"><img src="../docs/phone.png"></div>
-</div>
-<div class="f" id="s2">
-  <h1>Gestos como en un portátil<small>Clic, clic derecho, scroll, zoom, arrastrar y cambio de ventanas.</small></h1>
-  <div class="phone" style="left:700px;top:110px;width:380px"><img src="../docs/phone.png"></div>
-  <table>
-    <tr><td>1 dedo</td><td>Mover el cursor</td></tr>
-    <tr><td>Tocar</td><td>Clic</td></tr>
-    <tr><td>2 dedos</td><td>Clic derecho y scroll</td></tr>
-    <tr><td>Pellizcar</td><td>Zoom</td></tr>
-    <tr><td>Mantener y mover</td><td>Arrastrar</td></tr>
-    <tr><td>3 dedos</td><td>Cambiar de ventana</td></tr>
-  </table>
-</div>
-<div class="f" id="s3">
-  <h1>Tú decides quién se conecta<small>Cada conexión usa un enlace secreto. Pausa el control o desconecta un teléfono cuando quieras. Nada sale de tu Wi-Fi.</small></h1>
-  <img class="desk" src="../docs/desktop-start.png" style="left:1060px;top:110px">
-</div>
+<div class="f p" id="s1"><h1>Tu teléfono mueve el PC<small>Abre Padly, escanea el código y desliza el dedo. En el teléfono no se instala nada.</small></h1>
+  <img class="win" src="../docs/desktop-qr.png" style="left:850px;top:40px"><img class="ph" src="../docs/phone.png" style="left:1470px;top:150px;width:390px"></div>
+<div class="f" id="s2"><h1>Seis gestos y ya lo manejas<small>La primera vez los ves dibujados en el pad. Luego desaparecen y queda libre.</small></h1>
+  <img class="ph" src="../docs/phone.png" style="left:870px;top:60px;width:480px"><img class="ph" src="../docs/phone-keys.png" style="left:1390px;top:60px;width:480px"></div>
+<div class="f p" id="s3"><h1>Ves quién está conectado<small>Pausa el control o desconecta un teléfono cuando quieras. Todo queda en tu Wi-Fi.</small></h1>
+  <img class="win" src="../docs/desktop-connected.png" style="left:790px;top:84px;width:512px"><img class="win" src="../docs/desktop-paused.png" style="left:1350px;top:84px;width:512px"></div>
+<div class="f" id="s4"><h1>También en horizontal<small>Teclas, atajos y multimedia al lado del pad, con un botón para cada pulgar.</small></h1>
+  <img class="ph" src="../docs/phone-landscape.png" style="left:800px;top:300px;width:1060px;border-radius:36px"></div>
 <script>document.getElementById(location.search.slice(1)||"s1").style.display="block"</script>
 </body></html>
