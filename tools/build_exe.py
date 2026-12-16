@@ -8,7 +8,7 @@ Everything the app needs (pages, icons, Python, websockets, qrcode) goes inside 
 import subprocess, sys
 from pathlib import Path
 
-VERSION = "1.1.0"
+VERSION = "1.1.1"
 ROOT = Path(__file__).resolve().parent.parent
 APP = ROOT / "app"
 BUILD = ROOT / "build"
@@ -38,7 +38,10 @@ cmd = [sys.executable, "-m", "PyInstaller", "--noconfirm", "--clean", "--onefile
        "--collect-submodules", "websockets", "--hidden-import", "qrcode.image.svg",
        # the app only makes SVG QR codes: keep big optional libraries out of the download
        "--exclude-module", "tkinter", "--exclude-module", "PIL", "--exclude-module", "numpy",
-       "--exclude-module", "qrcode.image.pil"]
+       "--exclude-module", "qrcode.image.pil", "--exclude-module", "lxml",
+       "--exclude-module", "charset_normalizer", "--exclude-module", "requests", "--exclude-module", "urllib3",
+       "--exclude-module", "setuptools", "--exclude-module", "_zstd", "--exclude-module", "_lzma",
+       "--exclude-module", "_bz2", "--exclude-module", "multiprocessing", "--exclude-module", "xmlrpc", "--optimize", "2", "--exclude-module", "pytest", "--exclude-module", "pygments"]
 for name in DATA:
     cmd += ["--add-data", f"{APP / name};."]
 cmd.append(str(APP / "server.py"))

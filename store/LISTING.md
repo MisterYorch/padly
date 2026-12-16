@@ -14,11 +14,11 @@ Textos para copiar en Partner Center → Padly → Start submission. Idioma de l
 - Privacy policy URL: https://github.com/MisterYorch/padly/blob/main/PRIVACY.md
 - Website: https://github.com/MisterYorch/padly
 - Support contact info: https://github.com/MisterYorch/padly/issues
-- System requirements: marcar "Touch screen" como no requerido. Minimum: Windows 10 version 1809 o posterior.
+- Personal information: Yes (transmite lo que se escribe, solo por la red local).
 
 ## Age ratings
 
-Responde el cuestionario con "No" en todo: no hay violencia, contenido sexual, compras, chat entre usuarios ni datos compartidos. El resultado debería ser 3+ (todas las edades).
+Tipo "All Other App Types" y "No" en todo: no hay violencia, contenido sexual, compras ni chat entre usuarios. Resultado: 3+.
 
 ## Packages
 
@@ -90,12 +90,8 @@ Copyright and trademark info: `© 2026 Jorge Stalin Ortega`
 
 ## Submission options → Notes for certification
 
-En el cuadro de justificación de capacidades restringidas (runFullTrust) y en "Notes for certification":
+Justificación de runFullTrust (máximo 500 caracteres):
 
 ```
-Padly is a desktop app that lets the user control this PC's mouse and keyboard from their own phone over the local Wi-Fi network.
-
-runFullTrust is required because the app is a Win32 desktop program: it injects mouse and keyboard input with the Windows SendInput API, and it runs a small local web server (port 8765) that the phone's browser connects to. Neither is possible from an AppContainer.
-
-How to test: open Padly, click "Permitir desde el Wi-Fi", and scan the QR code with a phone on the same network (or open the shown URL in any browser on another device). Moving a finger on the page moves the PC cursor. The server only listens on localhost until the user enables Wi-Fi access, and every connection needs the secret token from the QR code. The app sends no data to the internet.
+Padly is a Win32 desktop app that lets the user control this PC's mouse and keyboard from their own phone over local Wi-Fi. runFullTrust is needed to inject input with the Windows SendInput API and to run a small local web server (TCP 8765) the phone's browser connects to; an AppContainer cannot do this. The server stays on localhost until the user enables Wi-Fi access on each launch, and every connection needs the secret token in the QR code. No data is sent to the internet.
 ```

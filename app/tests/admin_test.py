@@ -1,10 +1,11 @@
 """Protocol test against a LOOPBACK server (start it with: py server.py --port 8799).
 Sends NO mouse/keyboard input: phones only connect, get paused and kicked."""
-import asyncio, json, re, sys, urllib.request
+import asyncio, json, os, re, sys, urllib.request
 from pathlib import Path
 from websockets.asyncio.client import connect
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8799
-TOKEN = (Path(__file__).resolve().parent.parent / "token.txt").read_text().strip()
+# Padly.exe keeps its own token: RT_TEST_TOKEN_FILE=%LOCALAPPDATA%\\Padly\\token.txt
+TOKEN = Path(os.environ.get("RT_TEST_TOKEN_FILE") or Path(__file__).resolve().parent.parent / "token.txt").read_text().strip()
 fails = 0
 def check(name, cond):
     global fails; fails += not cond; print(("PASS " if cond else "FAIL ") + name)

@@ -10,7 +10,7 @@ from pathlib import Path
 from websockets.asyncio.client import connect
 
 CHROME = r"C:\Program Files\Google\Chrome\Application\chrome.exe"
-PORT = 9351
+PORT = int(__import__("os").environ.get("SHOT_PORT", "9351"))
 
 
 async def call(ws, n, method, **params):
