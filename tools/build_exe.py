@@ -8,7 +8,7 @@ Everything the app needs (pages, icons, Python, websockets, qrcode) goes inside 
 import subprocess, sys
 from pathlib import Path
 
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 ROOT = Path(__file__).resolve().parent.parent
 APP = ROOT / "app"
 BUILD = ROOT / "build"

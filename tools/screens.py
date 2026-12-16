@@ -50,6 +50,8 @@ try:
     ])
     page = (ROOT / "tools" / "store_shots.html").as_uri()
     shot.run([(ROOT / "tools" / "banner.html", OUT / "banner.png", 1280, 640, 1, False, "")]
-             + [(f"{page}?s{n}", ROOT / "store" / f"screenshot-{n}.png", 1920, 1080, 1, False, "") for n in (1, 2, 3, 4)])
+             + [(f"{page}?s{n}", ROOT / "store" / f"screenshot-{n}.png", 1920, 1080, 1, False, "") for n in (1, 2, 3, 4)]
+             + [(ROOT / "tools" / "store_logos.html", ROOT / "store" / name, w, h, 1, False, "")
+                for name, w, h in (("logo-300.png", 300, 300), ("logo-1080.png", 1080, 1080), ("poster-720x1080.png", 720, 1080))])
 finally:
     srv.kill(); srv.wait()
